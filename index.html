@@ -456,6 +456,101 @@ footer { padding-block: 96px 40px; }
 .btn-signal:hover::after, .btn-ink:hover::after { transform: translateX(130%); }
 @media (prefers-reduced-motion: reduce) { .caret { display: none; } .sheen { -webkit-text-fill-color: var(--ember); background: none; } .mock::after, .ticker-track span::before { display: none; } .ticker-track { flex-wrap: wrap; width: auto; justify-content: center; } .ticker-track [aria-hidden] { display: none; } .stat i { transform: none; } }
 
+/* ---------- Soft UI layer: rounder cards, highlighter words, chunky buttons ---------- */
+:root { --r-lg: 32px; --r-md: 22px; --lip: #050B15; --shadow: 0 1px 2px rgba(14,23,38,.04), 0 18px 40px -18px rgba(14,23,38,.18); --mark: rgba(255,90,31,.2); }
+/* Highlighter behind the key word of a headline. It sweeps in when the heading arrives. */
+h1 .hl, h2 .hl, .f-tag .hl { color: inherit; padding: 0 .14em; margin: 0 -.06em; border-radius: .22em; background: linear-gradient(var(--mark), var(--mark)) left 55% / 100% 78% no-repeat; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ink h1 .hl, .ink h2 .hl, .f-tag .hl { --mark: var(--signal); color: var(--ink); }
+.js .reveal h2 .hl, .js .reveal h1 .hl { background-size: 0% 78%; transition: background-size .8s var(--ease) .35s; }
+.js .reveal.in h2 .hl, .js .reveal.in h1 .hl { background-size: 100% 78%; }
+.why .word.hl { padding: 0 .14em; margin: 0 -.06em; border-radius: .22em; background: linear-gradient(var(--mark), var(--mark)) left 55% / 0% 78% no-repeat; transition: color .35s, background-size .6s var(--ease); }
+.why .word.hl.lit { color: var(--ink); background-size: 100% 78%; }
+.team h2 .mark { border-radius: .22em; padding: 0 .14em; }
+.tag { border-radius: 999px; padding: 6px 12px 6px 10px; }
+.tag::before { border-radius: 50%; }
+
+/* Buttons with a pressed-in lip */
+.btn { padding: 15px 26px; font-size: 16px; transition: transform .12s, box-shadow .12s, background-color .2s, border-color .2s, color .2s; }
+.btn-ink { box-shadow: 0 4px 0 var(--lip); }
+.btn-signal { box-shadow: 0 4px 0 var(--ember); }
+.btn-white { background: var(--white); color: var(--ink); box-shadow: 0 4px 0 rgba(14,23,38,.28); }
+.btn-ink:hover, .btn-signal:hover, .btn-white:hover { transform: translateY(-1px); }
+.btn-ink:active, .btn-signal:active, .btn-white:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--lip); }
+.top.dark .nav .btn-ink { box-shadow: 0 4px 0 var(--ember); }
+
+/* Floating nav with a scroll-progress line */
+.top .bar { position: relative; padding: 10px 10px 10px 24px; background: rgba(255,255,255,.92); border-color: transparent; box-shadow: 0 10px 30px -12px rgba(14,23,38,.22); }
+.nav .btn { padding: 11px 20px; box-shadow: 0 3px 0 var(--lip); }
+.scroll-line { position: absolute; left: 24px; right: 24px; bottom: 0; height: 3px; border-radius: 3px; background: var(--signal); transform-origin: left; transform: scaleX(var(--sp, 0)); pointer-events: none; }
+.menu-btn { display: none; width: 44px; height: 44px; margin-left: 6px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.menu-btn i { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s var(--ease), opacity .2s; }
+.menu-btn[aria-expanded="true"] i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu { margin-top: 10px; padding: 10px; background: var(--white); border-radius: var(--r-md); box-shadow: 0 24px 50px -16px rgba(14,23,38,.3); display: grid; gap: 2px; }
+.menu[hidden] { display: none; }
+.menu a { display: block; padding: 14px 16px; border-radius: 14px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--ink); }
+.menu a:hover, .menu a:focus-visible { background: var(--blush); color: var(--ember); }
+@media (max-width: 860px) { .menu-btn { display: inline-flex; } .nav .btn { margin-left: 0; } .top .bar { padding-left: 20px; } }
+@media (min-width: 861px) { .menu { display: none !important; } }
+
+/* Rounder, softer surfaces */
+.mock { border-radius: 22px; box-shadow: 0 30px 70px -24px rgba(14,23,38,.28), 0 0 0 1px rgba(14,23,38,.05); }
+.m-card, .m-row { border-radius: 12px; }
+.stats { background: transparent; border: 0; padding-block: 8px; }
+.stats .wrap > .stat { background: var(--white); }
+.stats .wrap { gap: 12px; }
+.stat { border: 0 !important; border-radius: var(--r-md); box-shadow: var(--shadow); }
+.tile { border: 0; border-radius: var(--r-md); padding: 22px 22px 24px; box-shadow: var(--shadow); }
+.tile .brackets { inset: -8px; }
+.checklist { border: 0; border-radius: var(--r-lg); padding: 12px 28px; box-shadow: var(--shadow); }
+.voice { border: 0; border-radius: var(--r-lg); padding: 34px 30px 28px; box-shadow: var(--shadow); }
+.voice .av { border-radius: 42% 58% 55% 45% / 52% 44% 56% 48%; background: var(--signal); color: var(--ink); }
+.voice figcaption { border-top-style: dashed; }
+.team-svg .role rect { rx: 20px; }
+.team-m .roles span, .team-chips span { border-radius: 999px; }
+
+/* Segmented stage picker for services */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; padding: 6px; background: var(--white); border-radius: 999px; box-shadow: var(--shadow); }
+.seg button { font: 600 15px var(--sans); color: var(--ink); background: transparent; border: 0; border-radius: 999px; padding: 11px 20px; cursor: pointer; transition: background-color .25s, color .25s; }
+.seg button:hover { background: var(--paper); }
+.seg button.on { background: var(--ink); color: var(--paper); }
+.tiles { margin-top: 28px; }
+.tile.dim { opacity: .28 !important; transform: scale(.97) !important; filter: saturate(0); }
+@media (max-width: 520px) { .tile { min-height: 0; } .tile.dim { display: none; } }
+@media (max-width: 520px) { .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 24px; width: 100%; } .seg button { padding: 12px 10px; } }
+
+/* Stage cards, styled like plan cards with a tab on top */
+.plans { border-radius: var(--r-lg); padding: 30px 28px 26px; }
+.plan-row { align-items: stretch; padding-top: 40px; gap: 14px; }
+.plan, .plan:nth-child(1), .plan:nth-child(2), .plan:nth-child(3) { min-height: 0; justify-content: flex-start; gap: 2px; padding: 22px 16px 18px; border-radius: var(--r-md); background: var(--white); color: var(--ink); transform: translateY(18px); box-shadow: 0 10px 24px -14px rgba(14,23,38,.25); }
+.plans.in .plan { transform: none; }
+.plan:nth-child(3) small { color: var(--graphite); }
+.plan.plan-pick { box-shadow: inset 0 0 0 3px var(--ink), 0 10px 24px -14px rgba(14,23,38,.25); }
+.plan b { font-size: 20px; }
+.plan-tab { position: absolute; top: -13px; left: 14px; font: 600 12.5px var(--sans); padding: 4px 11px; border-radius: 999px; background: var(--ink); color: var(--paper); white-space: nowrap; }
+.plan-pick .plan-tab { background: var(--signal); color: var(--ink); }
+.plan-line { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13.5px; line-height: 1.4; color: var(--graphite); }
+@media (max-width: 560px) { .plan-row { grid-template-columns: minmax(0, 1fr); gap: 22px; } .plan { padding: 22px 20px 18px; } }
+
+/* Contact: a bold Signal block with a tilted sticker */
+.contact { padding-top: 64px; }
+.cta-card { position: relative; background: var(--signal); color: var(--ink); border-radius: 40px; box-shadow: 0 30px 60px -30px rgba(194,65,12,.6); }
+.cta-card .sub { color: var(--ink); opacity: .82; }
+.cta-card h2 .hl { --mark: var(--white); }
+.cta-card .dot { color: var(--white); }
+.sticker { position: absolute; top: -22px; left: clamp(24px, 5vw, 64px); transform: rotate(-5deg); font: 700 16px var(--sans); letter-spacing: -0.01em; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); box-shadow: 0 4px 0 var(--lip); }
+.js .cta-card .sticker { transform: rotate(-5deg) scale(.6); opacity: 0; transition: transform .6s cubic-bezier(.3,1.6,.5,1) .4s, opacity .3s .4s; }
+.js .cta-card.in .sticker { transform: rotate(-5deg); opacity: 1; }
+.reach { border-top-color: rgba(14,23,38,.18); }
+.email-pill { box-shadow: 0 3px 0 rgba(14,23,38,.25); }
+.reach .ig { color: var(--ink); }
+.reach .ig:hover { color: var(--white); }
+.mini-wrap .brackets i { border-color: var(--ink); }
+.mini-wrap .mock { transform: rotate(3deg); }
+
+@media (prefers-reduced-motion: reduce) { .js .reveal h2 .hl, .js .reveal h1 .hl { background-size: 100% 78%; } .js .cta-card .sticker { opacity: 1; transform: rotate(-5deg); } }
+
 /* ---------- Motion: reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -478,8 +573,17 @@ footer { padding-block: 96px 40px; }
         <a class="hide-sm" href="#team" data-sec="team">Team</a>
         <a class="hide-sm" href="#contact" data-sec="contact">Contact</a>
         <a class="btn btn-ink" href="https://wa.me/918587057678?text=Hi%20Mokkin%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener" data-book data-track="contact" data-method="book_call" data-location="nav">Book a call</a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
       </nav>
+      <span class="scroll-line" aria-hidden="true"></span>
     </div>
+    <nav class="menu" id="menu" aria-label="Sections" hidden>
+      <a href="#how">How we work</a>
+      <a href="#services">What we build</a>
+      <a href="#team">Team</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
@@ -489,7 +593,7 @@ footer { padding-block: 96px 40px; }
       <div class="wrap hero-grid">
         <div class="reveal">
           <p class="label tag">Product-led software studio</p>
-          <h1>Understood,<br>then <span class="hl sheen">built</span><span class="dot">.</span></h1>
+          <h1>Understood,<br>then <span class="hl">built</span><span class="dot">.</span></h1>
           <p class="lede"><span class="lede-1">We turn your idea into <span class="sr-only">a website, a mobile app or custom software.</span><span class="rot-line" aria-hidden="true"><span class="rot" id="rot">a website</span><span class="caret"></span></span></span> We listen first, show it to you before we code it, and stay after launch.</p>
           <div class="ctas">
             <a class="btn btn-ink" href="https://wa.me/918587057678?text=Hi%20Mokkin%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener" data-book data-track="contact" data-method="book_call" data-location="hero">Book a call <span class="arrow" aria-hidden="true">→</span></a>
@@ -588,6 +692,12 @@ footer { padding-block: 96px 40px; }
         <h2>One studio. <span class="hl">End to end</span><span class="dot">.</span></h2>
         <p class="sub">Eight services, grouped the way a project actually runs. Take the whole path or start where you are.</p>
       </div>
+      <div class="seg reveal" role="group" aria-label="Filter services by stage">
+        <button type="button" class="on" aria-pressed="true" data-grp="all">All eight</button>
+        <button type="button" aria-pressed="false" data-grp="Shape">Shape</button>
+        <button type="button" aria-pressed="false" data-grp="Build">Build</button>
+        <button type="button" aria-pressed="false" data-grp="Care">Care</button>
+      </div>
       <div class="tiles" id="tiles">
         <div class="tile" style="--i:0"><div class="brackets"><i></i><i></i><i></i><i></i></div><div class="top-row"><span class="n">01</span><span class="grp">Shape</span></div><h3>Digital product consulting</h3><p>Turn an idea or a problem into a clear plan with priorities you can defend.</p></div>
         <div class="tile" style="--i:1"><div class="brackets"><i></i><i></i><i></i><i></i></div><div class="top-row"><span class="n">02</span><span class="grp">Shape</span></div><h3>Technology consulting</h3><p>Plain-language advice on platforms, tools and costs.</p></div>
@@ -653,9 +763,9 @@ footer { padding-block: 96px 40px; }
           <h3>Start small, grow when ready</h3>
           <p>Begin with what you need now. The same team takes you further when you are ready.</p>
           <div class="plan-row">
-            <div class="plan"><b>Start</b><small>Website</small></div>
-            <div class="plan"><b>Grow</b><small>Web + app</small></div>
-            <div class="plan"><div class="brackets"><i></i><i></i><i></i><i></i></div><b>Scale</b><small>Custom software</small></div>
+            <div class="plan"><span class="plan-tab">First step</span><b>Start</b><small>Website</small><span class="plan-line">A fast website your team can update.</span></div>
+            <div class="plan"><b>Grow</b><small>Web + app</small><span class="plan-line">Website plus an iOS and Android app.</span></div>
+            <div class="plan plan-pick"><span class="plan-tab">End to end</span><b>Scale</b><small>Custom software</small><span class="plan-line">Portals, tools and systems built around how you work.</span></div>
           </div>
           <p class="foot">One studio across all three. Every option is priced before work starts.</p>
         </div>
@@ -691,14 +801,13 @@ footer { padding-block: 96px 40px; }
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <div class="cta-card ink reveal" data-dark>
+      <div class="cta-card reveal"><span class="sticker" aria-hidden="true">Start here</span>
         <div>
-          <p class="label tag">Start here</p>
           <h2>Have an idea?<br>Let's <span class="hl">frame</span> it<span class="dot">.</span></h2>
           <p class="sub">Tell us about your business and what is in the way. We'll reply with questions first, then options. No question is too basic.</p>
           <div class="ctas">
-            <a class="btn btn-signal" href="https://wa.me/918587057678?text=Hi%20Mokkin%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener" data-book data-track="contact" data-method="book_call" data-location="contact">Book a call <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="https://wa.me/918587057678?text=Hi%20Mokkin%2C%20I%20have%20an%20idea%20I%27d%20like%20to%20talk%20about." target="_blank" rel="noopener" data-track="contact" data-method="whatsapp">Chat on WhatsApp</a>
+            <a class="btn btn-ink" href="https://wa.me/918587057678?text=Hi%20Mokkin%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener" data-book data-track="contact" data-method="book_call" data-location="contact">Book a call <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-white" href="https://wa.me/918587057678?text=Hi%20Mokkin%2C%20I%20have%20an%20idea%20I%27d%20like%20to%20talk%20about." target="_blank" rel="noopener" data-track="contact" data-method="whatsapp">Chat on WhatsApp</a>
           </div>
           <div class="reach">
             <span class="email-pill"><a href="mailto:hello@mokkin.in" id="email" data-track="contact" data-method="email">hello@mokkin.in</a><button type="button" id="copy-email" data-track="contact" data-method="email_copy">Copy</button></span>
