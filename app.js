@@ -175,11 +175,36 @@
     io.observe(box);
   })();
 
+  // ---------- Mobile menu ----------
+  (function () {
+    var b = $('#menu-btn'), m = $('#menu');
+    if (!b || !m) return;
+    var set = function (open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); m.hidden = !open; };
+    b.addEventListener('click', function () { set(m.hidden); });
+    $$('a', m).forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
+    document.addEventListener('click', function (e) { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) set(false); });
+  })();
+
+  // ---------- Services: filter by stage ----------
+  (function () {
+    var btns = $$('.seg button'), tiles = $$('#tiles .tile');
+    btns.forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        var g = bt.getAttribute('data-grp');
+        btns.forEach(function (x) { var on = x === bt; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        tiles.forEach(function (t) { var tg = $('.grp', t).textContent.trim(); t.classList.toggle('dim', g !== 'all' && tg !== g); });
+      });
+    });
+  })();
+
   // ---------- Scroll loop ----------
   var ticking = false;
   function frameFn() {
     ticking = false;
     header();
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (top) top.style.setProperty('--sp', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
     if (hero && pinned() && !autoTimer) {
       var r = hero.getBoundingClientRect();
       var span = hero.offsetHeight - window.innerHeight;
