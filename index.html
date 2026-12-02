@@ -53,6 +53,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; }
+button, input { font-family: inherit; }
 img, svg { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
 .wrap { max-width: var(--max); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -132,7 +133,7 @@ section { scroll-margin-top: 84px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; width: 100%; }
 @media (min-width: 961px) { .js .hero.pin { height: 175vh; } .js .hero.pin .hero-stage { position: sticky; top: 72px; height: calc(100vh - 72px); min-height: 0; padding-block: 0; } }
 @media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; } .hero-stage { min-height: 0; padding-block: 40px 72px; } }
-.hero h1 { font-size: clamp(50px, 7.4vw, 96px); line-height: .98; letter-spacing: -0.045em; margin-top: 26px; }
+.hero h1 { font-size: clamp(50px, 7.4vw, 96px); line-height: .98; letter-spacing: -0.035em; margin-top: 26px; }
 .hero .lede { margin-top: 26px; max-width: 30em; font-size: 19px; color: var(--graphite); }
 .hero .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 36px; }
 .chips { display: flex; flex-wrap: wrap; gap: 14px 26px; margin: 40px 0 0; padding: 0; list-style: none; }
@@ -218,10 +219,10 @@ section { scroll-margin-top: 84px; }
 .j-copy { max-width: min(560px, 44%); }
 .j-kick, .j-title, .j-line { transition: opacity .3s var(--ease), transform .3s var(--ease), filter .3s; }
 .j-text.out .j-kick, .j-text.out .j-title, .j-text.out .j-line { opacity: 0; transform: translateY(-14px); filter: blur(6px); }
-.j-kick { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); }
+.j-kick { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--signal); }
 .j-kick::before { content: ""; width: 36px; height: 1px; background: linear-gradient(90deg, transparent, var(--signal)); }
 .j-of { color: var(--mist); }
-.j-num { display: block; margin-top: 14px; font-size: clamp(88px, 11vw, 168px); font-weight: 700; letter-spacing: -0.06em; line-height: .86; }
+.j-num { display: block; margin-top: 14px; font-size: clamp(88px, 11vw, 168px); font-weight: 600; letter-spacing: -0.04em; line-height: .86; }
 .j-dig { display: inline-block; height: .86em; overflow: hidden; vertical-align: top; }
 .j-strip { display: block; will-change: transform; }
 .j-strip > span { display: block; height: .86em; }
@@ -276,7 +277,7 @@ section { scroll-margin-top: 84px; }
 .tiles.in .tile { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .5s var(--ease), background-color .25s, color .25s, border-color .25s; transition-delay: calc(var(--i) * 60ms), calc(var(--i) * 60ms), 0s, 0s, 0s; }
 .tile .top-row { display: flex; justify-content: space-between; align-items: center; }
 .tile .n { font-family: var(--mono); font-size: 13px; color: var(--ember); }
-.tile .grp { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--graphite); }
+.tile .grp { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); }
 .tile h3 { margin-top: auto; padding-top: 28px; font-size: 19px; }
 .tile p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--graphite); transition: color .25s; }
 .tile .brackets { inset: -7px; }
@@ -309,11 +310,6 @@ section { scroll-margin-top: 84px; }
 .team-svg .hub { fill: var(--signal); }
 .team-svg .yb { fill: none; stroke: var(--signal); stroke-width: 4; opacity: 0; transition: opacity .5s 1.1s; }
 .team-diagram.on .yb { opacity: 1; }
-.team-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; justify-content: center; }
-.team-chips span { background: var(--white); color: var(--ink); font-size: 14.5px; font-weight: 500; padding: 8px 14px; border-radius: 6px; opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
-.team-diagram.on .team-chips span { opacity: 1; transform: none; }
-.team-diagram.on .team-chips span:nth-child(2) { transition-delay: .25s; }
-.team-diagram.on .team-chips span:nth-child(3) { transition-delay: .5s; }
 .team-m { display: none; }
 @media (max-width: 720px) {
   .team-svg { display: none; }
@@ -384,7 +380,7 @@ section { scroll-margin-top: 84px; }
 .reach { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--slate); }
 .email-pill { display: inline-flex; align-items: center; gap: 2px; background: var(--white); border-radius: 999px; padding: 4px 4px 4px 18px; color: var(--ink); }
 .email-pill a { font-weight: 600; text-decoration: none; font-size: 15.5px; }
-.email-pill button { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--paper); color: var(--ink); border: 0; border-radius: 999px; padding: 8px 12px; margin-left: 10px; cursor: pointer; }
+.email-pill button { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; background: var(--paper); color: var(--ink); border: 0; border-radius: 999px; padding: 8px 12px; margin-left: 10px; cursor: pointer; }
 .email-pill button:hover { background: var(--rule); }
 .reach .ig { font-size: 15px; color: var(--fog); text-decoration: none; }
 .reach .ig:hover { color: var(--paper); }
@@ -508,7 +504,7 @@ h1 .hl, h2 .hl, .f-tag .hl { color: inherit; padding: 0 .14em; margin: 0 -.06em;
 .voice .av { border-radius: 42% 58% 55% 45% / 52% 44% 56% 48%; background: var(--signal); color: var(--ink); }
 .voice figcaption { border-top-style: dashed; }
 .team-svg .role rect { rx: 20px; }
-.team-m .roles span, .team-chips span { border-radius: 999px; }
+.team-m .roles span { border-radius: 999px; }
 
 /* Segmented stage picker for services */
 .seg { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; padding: 6px; background: var(--white); border-radius: 999px; box-shadow: var(--shadow); }
@@ -527,7 +523,7 @@ h1 .hl, h2 .hl, .f-tag .hl { color: inherit; padding: 0 .14em; margin: 0 -.06em;
 .plans.in .plan { transform: none; }
 .plan:nth-child(3) small { color: var(--graphite); }
 .plan.plan-pick { box-shadow: inset 0 0 0 3px var(--ink), 0 10px 24px -14px rgba(14,23,38,.25); }
-.plan b { font-size: 20px; }
+.plan b { font-size: 20px; font-weight: 600; }
 .plan-tab { position: absolute; top: -13px; left: 14px; font: 600 12.5px var(--sans); padding: 4px 11px; border-radius: 999px; background: var(--ink); color: var(--paper); white-space: nowrap; }
 .plan-pick .plan-tab { background: var(--signal); color: var(--ink); }
 .plan-line { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13.5px; line-height: 1.4; color: var(--graphite); }
@@ -539,7 +535,7 @@ h1 .hl, h2 .hl, .f-tag .hl { color: inherit; padding: 0 .14em; margin: 0 -.06em;
 .cta-card .sub { color: var(--ink); opacity: .82; }
 .cta-card h2 .hl { --mark: var(--white); }
 .cta-card .dot { color: var(--white); }
-.sticker { position: absolute; top: -22px; left: clamp(24px, 5vw, 64px); transform: rotate(-5deg); font: 700 16px var(--sans); letter-spacing: -0.01em; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); box-shadow: 0 4px 0 var(--lip); }
+.sticker { position: absolute; top: -22px; left: clamp(24px, 5vw, 64px); transform: rotate(-5deg); font: 600 16px var(--sans); letter-spacing: -0.01em; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); box-shadow: 0 4px 0 var(--lip); }
 .js .cta-card .sticker { transform: rotate(-5deg) scale(.6); opacity: 0; transition: transform .6s cubic-bezier(.3,1.6,.5,1) .4s, opacity .3s .4s; }
 .js .cta-card.in .sticker { transform: rotate(-5deg); opacity: 1; }
 .reach { border-top-color: rgba(14,23,38,.18); }
@@ -558,7 +554,7 @@ h1 .hl, h2 .hl, .f-tag .hl { color: inherit; padding: 0 .14em; margin: 0 -.06em;
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal, .tile, .checklist li, .plan, .pstep, .team-chips span, .why .after { opacity: 1 !important; transform: none !important; }
+  .js .reveal, .tile, .checklist li, .plan, .pstep, .why .after { opacity: 1 !important; transform: none !important; }
 }
 </style>
 </head>
@@ -715,7 +711,7 @@ h1 .hl, h2 .hl, .f-tag .hl { color: inherit; padding: 0 .14em; margin: 0 -.06em;
     <div class="wrap">
       <div class="head reveal">
         <p class="label tag">One team</p>
-        <h2>Five people behind it.<br><span class="mark">One person</span> to call<span class="dot">.</span></h2>
+        <h2>Multiple experts behind it.<br><span class="mark">One person</span> to call<span class="dot">.</span></h2>
         <p class="sub">A designer, frontend and backend engineers, a tech lead who guards code quality, and one product owner who answers for your project.</p>
       </div>
       <div class="team-diagram" id="team-diagram">
@@ -740,7 +736,6 @@ h1 .hl, h2 .hl, .f-tag .hl { color: inherit; padding: 0 .14em; margin: 0 -.06em;
           <div class="stem"></div>
           <div class="you"><div class="brackets"><i></i><i></i><i></i><i></i></div>You</div>
         </div>
-        <div class="team-chips"><span>No chasing five freelancers</span><span>One plan, start to finish</span><span>Plain-language updates</span></div>
       </div>
     </div>
   </section>
