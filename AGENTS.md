@@ -18,6 +18,7 @@ mokkin.in is a static one-page site on GitHub Pages. Mixpanel is the only analyt
 | `$mp_web_page_view` | Page load (automatic) | Mixpanel defaults, plus super property `site: "mokkin.in"` |
 | `cta_clicked` | An in-page call-to-action is clicked | `cta_text`, `cta_location` (`hero`), `cta_target` (`#how`) |
 | `contact_clicked` | **Value moment.** Visitor clicks Book a call, WhatsApp, email, Copy, or Instagram | `contact_method` (`book_call` / `whatsapp` / `email` / `email_copy` / `instagram`) |
+| `brief_submitted` | **Value moment.** Visitor submits the brief form at `/brief` (validation passed) | `submit_method` (`whatsapp` / `email`), `timing` (`Within a month` / `1 to 3 months` / `3 months or more` / `Not sure yet`). Never the answers. |
 
 ### Adding an event
 
@@ -30,3 +31,7 @@ All "Book a call" buttons carry `data-book`. Until a Cal.com link exists they op
 ## Testimonials
 
 Only quotes the client has approved in writing go on the site. Drafts live outside the repo until then. Show first name + role + type of business only, never the client's company name.
+
+## Brief form (/brief)
+
+`brief/index.html` + `brief/brief.js`. Linked from Instagram DMs (people who DM "BRIEF"). Three required questions (what, who, when) and an optional name. No backend: submit opens WhatsApp (+91 85870 57678) with the answers prefilled; "Send by email instead" opens a `mailto:hello@mokkin.in`. Nothing is stored on the site. `noindex`, not in the sitemap. Same CSP as `index.html` minus the stylesheet `'self'`.

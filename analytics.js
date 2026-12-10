@@ -46,6 +46,11 @@ e.location.protocol&&"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\
         track('contact_clicked', { contact_method: el.getAttribute('data-method') });
       }
     }, true);
+    // The brief form (/brief) fires this on submit. Only the channel and timing are sent, never the answers.
+    document.addEventListener('mokkin:brief_submitted', function (e) {
+      var d = e.detail || {};
+      track('brief_submitted', { submit_method: d.submit_method, timing: d.timing });
+    });
   }
 
   start();
